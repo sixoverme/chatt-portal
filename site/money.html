@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money | Chattanooga Mapped</title>
+<meta name="description" content="Where Chattanooga's and Hamilton County's money goes, in plain numbers.">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/money.css">
+</head>
+<body data-page="money">
+<main id="main">
+  <div class="page-head">
+    <h1>Money</h1>
+    <p>Where the city's budget goes, and what the county spends and owes.</p>
+  </div>
+
+  <section id="city" aria-labelledby="city-h">
+    <div class="hero">
+      <span class="mark city">City</span>
+      <h2 id="city-h" class="sr-only">City General Fund</h2>
+      <div class="big" id="total">…</div>
+      <div class="sub" id="total-sub">City General Fund budget</div>
+    </div>
+    <ul class="bars" id="bars" aria-label="Budget by department"></ul>
+  </section>
+
+  <section class="section" aria-labelledby="more-h">
+    <h2 id="more-h">Go deeper</h2>
+    <ul class="row-list deeper" id="deeper"></ul>
+  </section>
+</main>
+<script src="assets/shell.js"></script>
+<script src="assets/money.js"></script>
+</body>
+</html>

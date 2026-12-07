@@ -1,0 +1,66 @@
+.meeting {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--rule);
+}
+.meeting:first-of-type { border-top: 0; }
+
+/* The date is the loudest thing on the page. */
+
+.date {
+  text-align: center;
+  border-radius: 12px;
+  padding: 0.45rem 0 0.55rem;
+  align-self: start;
+}
+.date .dow { font-size: 0.78rem; font-weight: 700; }
+.date .num { font-size: 2.2rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.date .mon { font-size: 0.82rem; font-weight: 600; }
+.meeting.city .date { background: var(--city-soft); color: var(--city); }
+.meeting.county .date { background: var(--county-soft); color: var(--county); }
+
+.mhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.7rem; }
+.mhead h2 { font-size: 1.25rem; }
+.when { color: var(--ink-2); font-size: 0.92rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.15rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.links .btn { min-height: 40px; padding: 0.4rem 0.85rem; font-size: 0.92rem; }
+
+.items { list-style: none; padding: 0; margin: 0.9rem 0 0; }
+.items > li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--rule);
+}
+.items .what { font-size: 1rem; }
+.items .amt {
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-align: right;
+  white-space: nowrap;
+}
+.items .meta { grid-column: 1 / -1; margin-top: 0; }
+.items details.what > summary { list-style: none; font-weight: 400; color: var(--ink); }
+.items details.what > summary::-webkit-details-marker { display: none; }
+.items details.what > summary:hover { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
+.items details.what[open] > summary { font-weight: 600; }
+.items details.what p { margin-top: 0.5rem; font-size: 0.92rem; color: var(--ink-2); }
+
+.routine { margin-top: 0.6rem; font-size: 0.92rem; }
+.routine ul { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--ink-2); }
+
+.pending { margin-top: 0.7rem; }
+
+.more { margin-top: 0.6rem; }
+
+@media (max-width: 520px) {
+  .meeting { grid-template-columns: 1fr; gap: 0.6rem; }
+  .date { display: flex; align-items: baseline; gap: 0.4rem; width: max-content; padding: 0.3rem 0.7rem; }
+  .date .num { font-size: 1.35rem; }
+  .date .dow, .date .mon { font-size: 0.9rem; }
+  .items > li { grid-template-columns: 1fr; }
+  .items .amt { text-align: left; }
+}

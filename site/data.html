@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All data and tools | Chattanooga Mapped</title>
+<meta name="description" content="Every lookup, request form, download and dataset the City of Chattanooga and Hamilton County offer, in one list.">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/data.css">
+</head>
+<body data-page="data">
+<main id="main">
+  <div class="page-head">
+    <h1>All data and tools</h1>
+    <p>Every lookup, request form, download and dataset, from both governments.</p>
+  </div>
+  <div id="tools"><p class="loading">Loading…</p></div>
+  <section class="section" aria-labelledby="dl-h">
+    <h2 id="dl-h">County downloads</h2>
+    <ul class="row-list" id="downloads"></ul>
+  </section>
+  <section class="section" aria-labelledby="ds-h">
+    <div class="ds-head">
+      <h2 id="ds-h">City datasets</h2>
+      <label class="sr-only" for="dsq">Filter datasets</label>
+      <input id="dsq" type="search" placeholder="Filter datasets" autocomplete="off">
+    </div>
+    <p id="ds-count" class="quiet small"></p>
+    <ul class="row-list" id="datasets"></ul>
+  </section>
+</main>
+<script src="assets/shell.js"></script>
+<script src="assets/data.js"></script>
+</body>
+</html>

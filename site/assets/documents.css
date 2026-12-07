@@ -1,0 +1,15 @@
+.filters { display: grid; gap: 0.7rem; margin-bottom: 0.9rem; }
+.filters input[type="search"] { font-size: 1.08rem; min-height: 52px; }
+.selects { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.selects select { min-width: 10rem; }
+
+.docs > li a.title {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.docs > li a.title:hover { text-decoration: underline; }
+.docs mark { background: var(--county-soft); color: inherit; border-radius: 3px; padding: 0 0.1em; }
+.docs .ext { font-size: 0.75rem; font-weight: 700; color: var(--ink-3); text-transform: uppercase; }
+
+#more { margin-top: 1rem; width: 100%; }

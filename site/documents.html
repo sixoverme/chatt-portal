@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents | Chattanooga Mapped</title>
+<meta name="description" content="Search city and county agendas, minutes, laws, budgets and audits in one place.">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/documents.css">
+</head>
+<body data-page="documents">
+<main id="main">
+  <div class="page-head">
+    <h1>Documents</h1>
+    <p>Agendas, minutes, laws, budgets and audits from both governments.</p>
+  </div>
+  <form class="filters" id="filters" role="search" onsubmit="return false">
+    <label class="sr-only" for="q">Search</label>
+    <input id="q" type="search" placeholder="Try “Wilcox bridge” or “audit”" autocomplete="off">
+    <div class="chips" role="group" aria-label="Government">
+      <button type="button" class="chip" data-gov="all" aria-pressed="true">Both</button>
+      <button type="button" class="chip" data-gov="city" aria-pressed="false">City</button>
+      <button type="button" class="chip" data-gov="county" aria-pressed="false">County</button>
+    </div>
+    <div class="selects">
+      <label class="sr-only" for="kind">Kind</label>
+      <select id="kind"><option value="">All kinds</option></select>
+      <label class="sr-only" for="year">Year</label>
+      <select id="year"><option value="">Any year</option></select>
+    </div>
+  </form>
+  <p id="count" class="quiet small" aria-live="polite">Loading…</p>
+  <ul id="results" class="row-list docs"></ul>
+  <button id="more" class="btn soft" hidden>Show more</button>
+</main>
+<script src="assets/shell.js"></script>
+<script src="assets/documents.js"></script>
+</body>
+</html>

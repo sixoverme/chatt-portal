@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meetings | Chattanooga Mapped</title>
+<meta name="description" content="What the Chattanooga City Council and Hamilton County Commission are voting on, in plain language.">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/meetings.css">
+</head>
+<body data-page="meetings">
+<main id="main">
+  <div class="page-head">
+    <h1>Meetings</h1>
+    <p>What the City Council and County Commission are voting on.</p>
+  </div>
+  <div class="chips" role="group" aria-label="Show">
+    <button class="chip" data-gov="all" aria-pressed="true">Both</button>
+    <button class="chip" data-gov="city" aria-pressed="false">City Council</button>
+    <button class="chip" data-gov="county" aria-pressed="false">County Commission</button>
+  </div>
+  <div id="upcoming" class="section"><p class="loading">Loading meetings…</p></div>
+  <div id="recent" class="section"></div>
+</main>
+<script src="assets/shell.js"></script>
+<script src="assets/meetings.js"></script>
+</body>
+</html>

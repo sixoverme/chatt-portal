@@ -1,0 +1,41 @@
+.lookup label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+.lookup-row { display: flex; gap: 0.5rem; }
+.lookup-row input { flex: 1; min-width: 0; font-size: 1.08rem; min-height: 52px; }
+.lookup-row .btn { min-height: 52px; }
+
+.matched { margin-top: 1.2rem; font-weight: 700; font-size: 1.1rem; }
+
+.reps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+.rep { border-top: 5px solid var(--rule); }
+.rep.city { border-top-color: var(--city); }
+.rep.county { border-top-color: var(--county); }
+.rep .who { font-size: 1.35rem; font-weight: 800; margin-top: 0.35rem; letter-spacing: -0.01em; }
+.rep .role { color: var(--ink-2); }
+.rep .acts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.rep .acts .btn { min-height: 42px; font-size: 0.95rem; }
+.rep .none { color: var(--ink-2); margin-top: 0.4rem; }
+
+#map {
+  height: 340px;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  margin-top: 0.6rem;
+  z-index: 1;
+}
+
+.stats { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; margin-top: 0.9rem; }
+.stat b { display: block; font-size: 1.6rem; font-weight: 800; line-height: 1.1; }
+.stat span { color: var(--ink-2); font-size: 0.9rem; }
+
+.near h3 { margin-top: 1.4rem; }
+.near .row-list > li { padding: 0.6rem 0; }
+.near .row-list .t { font-weight: 600; }
+
+.leaflet-container { font-family: inherit; }
+
+.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

@@ -1,0 +1,40 @@
+.ask { padding: 0.6rem 0 0.4rem; }
+.ask h1 {
+  font-size: clamp(2.2rem, 7vw, 3.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+.ask-row { display: flex; gap: 0.5rem; margin-top: 1rem; max-width: 40rem; }
+.ask-row input { flex: 1; min-width: 0; font-size: 1.12rem; min-height: 56px; }
+.ask-row .btn { min-height: 56px; padding: 0 1.4rem; font-size: 1.05rem; }
+
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.8rem; }
+.sec-head a { font-weight: 600; white-space: nowrap; }
+
+.next { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.9rem; }
+.mcard {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.9rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.mcard:hover { border-color: var(--ink-3); }
+.mcard .date { text-align: center; border-radius: 10px; padding: 0.4rem 0 0.5rem; align-self: start; }
+.mcard .date .dow { font-size: 0.74rem; font-weight: 700; }
+.mcard .date .num { font-size: 1.9rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.mcard .date .mon { font-size: 0.78rem; font-weight: 600; }
+.mcard.city .date { background: var(--city-soft); color: var(--city); }
+.mcard.county .date { background: var(--county-soft); color: var(--county); }
+.mcard .body { font-weight: 800; font-size: 1.08rem; }
+.mcard .count { color: var(--ink-2); font-size: 0.92rem; }
+.mcard .lead { margin-top: 0.45rem; font-size: 0.94rem; }
+.mcard .lead b { white-space: nowrap; }
+
+.chips a.chip { text-decoration: none; display: inline-flex; align-items: center; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; }
+.tile { display: block; color: var(--ink); text-decoration: none; }
+.tile:hover { border-color: var(--ink-3); }
+.tile-big { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin-top: 0.4rem; line-height: 1.1; }
+.tile-sub { color: var(--ink-2); margin-top: 0.2rem; }

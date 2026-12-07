@@ -1,0 +1,27 @@
+gov,kind,name,what,url
+county,Look up,Property assessments,"Owner, value and building details for any parcel in the county",http://assessor.hamiltontn.gov/
+county,Look up,Property tax bills,Find and pay a county property tax bill,http://tpti.hamiltontn.gov/AppFolder/Trustee_PropertySearch.aspx
+county,Look up,Deeds and recorded documents,"Deeds, liens and plats filed with the Register of Deeds",http://register.hamiltontn.gov/OnlineRecordSearch/Home/Welcome.aspx
+county,Look up,Court cases,Criminal and traffic case search,https://cjuscaseinfo.hamiltontn.gov/
+county,Look up,Building permits,County building permit search,https://www.hamiltontn.gov/bldgpermitsreport/
+county,Look up,Property map (GISMO),"Parcels, aerial photos and zoning on a map. Slow to load.",https://gis.hamiltontn.gov/Html5Viewer/index.html?viewer=gismo
+county,Look up,Campaign finance,Filings for county and city candidates,https://hamiltoncountytn.easyvotecampaignfinance.com
+county,Apply or request,Public records request,Ask the county for records,https://hamiltoncountytn.nextrequest.com/
+county,Apply or request,Building permit application,Apply for a county building permit,https://hamiltontn.portal.opengov.com/
+county,Apply or request,Bids and contracts,Open county bids and solicitations,https://vendors.planetbids.com/portal/78083/portal-home
+county,Watch,Commission meetings,Live and past commission meetings,https://www.youtube.com/@HamiltonCountyTN/streams
+county,Money,Commission discretionary spending,Every commissioner's travel and gift spending since 2017,https://commission.chattanoogamapped.com/
+county,Money,County debt,What the county owes and when it comes due,https://commission.chattanoogamapped.com/debt.html
+county,Money,Budgets and financial reports,"Adopted budgets, annual audits, quarterly updates",https://www.hamiltontn.gov/Services_Transparency.aspx
+city,Look up,Property tax bills,Find and pay a city property tax bill,https://chattanoogatn.igovservices.com/
+city,Look up,City court citations,Look up a city court citation,https://www.municipalonlinepayments.com/chattanoogatn/court/search-by-citation
+city,Look up,City code,The Chattanooga City Code,https://library.municode.com/tn/chattanooga/codes/code_of_ordinances
+city,Look up,Map viewer,City maps and layers,https://chattgis.maps.arcgis.com/
+city,Apply or request,Public records request,Ask the city for records,https://chattanoogatn.mycusthelp.com/
+city,Apply or request,Permits,Apply for and track city permits,https://chattanoogatn.portal.opengov.com/
+city,Apply or request,Report a problem (311),"Potholes, litter, streetlights and more",https://app.govoutreach.com/chattanoogacitytn/public/crm/topics
+city,Apply or request,Bids and contracts,Open city bids and solicitations,https://fa-eqto-saasfaprod1.fa.ocs.oraclecloud.com/fscmUI/faces/NegotiationAbstracts?prcBuId=300000003584083
+city,Apply or request,Serve on a board,Apply for a city board or commission,https://chattanooga.gov/government/boards-commissions
+city,Watch,Council meetings,Live and past council meetings,https://www.youtube.com/@chattanoogacitycouncil8743/streams
+city,Money,Budget dashboard,The city's own budget explorer,https://budget.chattanooga.gov/
+city,Money,Capital projects,City construction and capital projects,https://projects.chattanooga.gov/

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My neighborhood | Chattanooga Mapped</title>
+<meta name="description" content="Type an address to see who represents you and what's happening nearby in Chattanooga and Hamilton County.">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/place.css">
+</head>
+<body data-page="place">
+<main id="main">
+  <div class="page-head">
+    <h1>My neighborhood</h1>
+    <p>Who represents you and what's happening near you.</p>
+  </div>
+  <form id="lookup" class="lookup" autocomplete="off">
+    <label for="addr">Your address</label>
+    <div class="lookup-row">
+      <input id="addr" name="a" type="text" placeholder="123 Main St, Chattanooga" required>
+      <button class="btn" type="submit">Look up</button>
+    </div>
+  </form>
+  <div id="out" aria-live="polite"></div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="assets/shell.js"></script>
+<script src="assets/place.js"></script>
+</body>
+</html>

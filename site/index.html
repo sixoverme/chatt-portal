@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chattanooga Mapped: city and county records, made readable</title>
+<meta name="description" content="Meetings, money, documents and data from the City of Chattanooga and Hamilton County, in one place you can actually read.">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body data-page="home">
+<main id="main">
+  <form class="ask" action="place.html">
+    <h1><label for="a">Who represents you?</label></h1>
+    <div class="ask-row">
+      <input id="a" name="a" type="text" placeholder="Your street address" autocomplete="street-address" required>
+      <button class="btn" type="submit">Look up</button>
+    </div>
+  </form>
+
+  <section class="section" aria-labelledby="wk-h">
+    <div class="sec-head"><h2 id="wk-h">Coming up</h2><a href="meetings.html">All meetings</a></div>
+    <div class="next" id="next"><p class="loading">Loading…</p></div>
+  </section>
+
+  <section class="section" aria-labelledby="rec-h">
+    <div class="sec-head"><h2 id="rec-h">Find a record</h2><a href="documents.html">Search everything</a></div>
+    <div class="chips">
+      <a class="chip" href="documents.html?gov=city&amp;kind=Agendas">Council agendas</a>
+      <a class="chip" href="documents.html?gov=county&amp;kind=Laws+and+resolutions">County resolutions</a>
+      <a class="chip" href="documents.html?kind=Minutes">Minutes</a>
+      <a class="chip" href="documents.html?kind=Budgets">Budgets</a>
+      <a class="chip" href="documents.html?kind=Audits">Audits</a>
+    </div>
+  </section>
+
+  <section class="section two">
+    <a class="panel tile" href="money.html" id="money-tile">
+      <span class="mark city">City</span>
+      <div class="tile-big" id="money-big">…</div>
+      <div class="tile-sub">General Fund budget this year</div>
+    </a>
+    <a class="panel tile" href="data.html" id="data-tile">
+      <div class="tile-big" id="data-big">…</div>
+      <div class="tile-sub">datasets, downloads and lookups from both governments</div>
+    </a>
+  </section>
+</main>
+<script src="assets/shell.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

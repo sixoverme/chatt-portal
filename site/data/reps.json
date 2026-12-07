@@ -1,0 +1,162 @@
+{
+ "built": "2026-12-07T12:19",
+ "county": [
+  {
+   "district": 1,
+   "name": "Gene-o Shipley",
+   "phone": "423-209-7200",
+   "shared_phone": true,
+   "page": "https://www.hamiltontn.gov/District1.aspx",
+   "email_form": "https://www.hamiltontn.gov/Commission_EmailForm.aspx?ID=1",
+   "spending": "https://commission.chattanoogamapped.com/?cm=1:Shipley"
+  },
+  {
+   "district": 2,
+   "name": "Chip Baker",
+   "phone": "423-209-7200",
+   "shared_phone": true,
+   "page": "https://www.hamiltontn.gov/District2.aspx",
+   "email_form": "https://www.hamiltontn.gov/Commission_EmailForm.aspx?ID=2",
+   "spending": "https://commission.chattanoogamapped.com/?cm=2:Baker"
+  },
+  {
+   "district": 3,
+   "name": "Ken Smith",
+   "phone": "423-209-7200",
+   "shared_phone": true,
+   "page": "https://www.hamiltontn.gov/District3.aspx",
+   "email_form": "https://www.hamiltontn.gov/Commission_EmailForm.aspx?ID=3",
+   "spending": "https://commission.chattanoogamapped.com/?cm=3:Smith"
+  },
+  {
+   "district": 4,
+   "name": "Warren Mackey",
+   "phone": "423-209-7200",
+   "shared_phone": true,
+   "page": "https://www.hamiltontn.gov/District4.aspx",
+   "email_form": "https://www.hamiltontn.gov/Commission_EmailForm.aspx?ID=4",
+   "spending": "https://commission.chattanoogamapped.com/?cm=4:Mackey"
+  },
+  {
+   "district": 5,
+   "name": "Katherlyn Geter",
+   "phone": "423-209-7200",
+   "shared_phone": true,
+   "page": "https://www.hamiltontn.gov/District5.aspx",
+   "email_form": "https://www.hamiltontn.gov/Commission_EmailForm.aspx?ID=5",
+   "spending": "https://commission.chattanoogamapped.com/?cm=5:Beck%20/%20Geter"
+  },
+  {
+   "district": 6,
+   "name": "David Sharpe",
+   "phone": "423-209-7200",
+   "shared_phone": true,
+   "page": "https://www.hamiltontn.gov/District6.aspx",
+   "email_form": "https://www.hamiltontn.gov/Commission_EmailForm.aspx?ID=6",
+   "spending": "https://commission.chattanoogamapped.com/?cm=6:Sharpe"
+  },
+  {
+   "district": 7,
+   "name": "Lee Helton",
+   "phone": "423-802-0308",
+   "shared_phone": false,
+   "page": "https://www.hamiltontn.gov/District7.aspx",
+   "email_form": "https://www.hamiltontn.gov/Commission_EmailForm.aspx?ID=7",
+   "spending": "https://commission.chattanoogamapped.com/?cm=7:Helton"
+  },
+  {
+   "district": 8,
+   "name": "Joshua Wichman",
+   "phone": "423-209-7200",
+   "shared_phone": true,
+   "page": "https://www.hamiltontn.gov/District8.aspx",
+   "email_form": "https://www.hamiltontn.gov/Commission_EmailForm.aspx?ID=8",
+   "spending": "https://commission.chattanoogamapped.com/?cm=8:Chauncey%20/%20Wichman"
+  },
+  {
+   "district": 9,
+   "name": "Dr. Steve Highlander",
+   "phone": "423-209-7200",
+   "shared_phone": true,
+   "page": "https://www.hamiltontn.gov/District9.aspx",
+   "email_form": "https://www.hamiltontn.gov/Commission_EmailForm.aspx?ID=9",
+   "spending": "https://commission.chattanoogamapped.com/?cm=9:Highlander"
+  },
+  {
+   "district": 10,
+   "name": "Jeff Eversole",
+   "phone": "423-209-7200",
+   "shared_phone": true,
+   "page": "https://www.hamiltontn.gov/District10.aspx",
+   "email_form": "https://www.hamiltontn.gov/Commission_EmailForm.aspx?ID=10",
+   "spending": "https://commission.chattanoogamapped.com/?cm=10:Eversole"
+  },
+  {
+   "district": 11,
+   "name": "Montrell Besley",
+   "phone": "423-209-7200",
+   "shared_phone": true,
+   "page": "https://www.hamiltontn.gov/District11.aspx",
+   "email_form": "https://www.hamiltontn.gov/Commission_EmailForm.aspx?ID=11",
+   "spending": "https://commission.chattanoogamapped.com/?cm=11:Graham%20/%20Besley"
+  }
+ ],
+ "city": [
+  {
+   "district": 1,
+   "name": "Chip Henderson",
+   "page": "https://chattanooga.gov/government/city-council",
+   "phone": "423-643-7186"
+  },
+  {
+   "district": 2,
+   "name": "Jenny Hill",
+   "page": "https://chattanooga.gov/government/city-council",
+   "phone": "423-643-7187"
+  },
+  {
+   "district": 3,
+   "name": "Jeff Davis",
+   "page": "https://chattanooga.gov/government/city-council",
+   "phone": "423-643-7188"
+  },
+  {
+   "district": 4,
+   "name": "Cody Harvey",
+   "page": "https://chattanooga.gov/government/city-council",
+   "phone": "423-643-7184"
+  },
+  {
+   "district": 5,
+   "name": "Dennis Clark",
+   "page": "https://chattanooga.gov/government/city-council",
+   "phone": "423-643-7183"
+  },
+  {
+   "district": 6,
+   "name": "Jenni Berz",
+   "page": "https://chattanooga.gov/government/city-council",
+   "phone": "423-643-7181"
+  },
+  {
+   "district": 7,
+   "name": "Raquetta Dotley",
+   "page": "https://chattanooga.gov/government/city-council",
+   "phone": "423-643-7180"
+  },
+  {
+   "district": 8,
+   "name": "Marvene Noel",
+   "page": "https://chattanooga.gov/government/city-council",
+   "phone": "423-643-7182"
+  },
+  {
+   "district": 9,
+   "name": "Ron Elliott",
+   "page": "https://chattanooga.gov/government/city-council",
+   "phone": "423-643-7185"
+  }
+ ],
+ "city_voicemail": "423-643-7170",
+ "county_office": "423-209-7200"
+}
