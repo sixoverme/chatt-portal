@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card</title>
+
+<!-- Rendered to site/og-image.png at 1200x630 by scripts/og/render.cjs -->
+
+<style>
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("../../site/fonts/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body {
+  font-family: "Atkinson Next", system-ui, sans-serif;
+  background: #eef2f0;
+  color: #17232a;
+  display: grid;
+  grid-template-rows: 1fr 92px;
+}
+.main { display: grid; grid-template-columns: 1fr 470px; gap: 48px; padding: 56px 60px 0; }
+
+.brand { font-weight: 800; font-size: 30px; letter-spacing: -0.01em;
+  text-decoration: underline; text-decoration-color: #0a6b67;
+  text-decoration-thickness: 4px; text-underline-offset: 0.3em; }
+.brand span { color: #0a6b67; }
+h1 { font-size: 74px; line-height: 1.0; letter-spacing: -0.03em; font-weight: 800; margin-top: 44px; }
+.sub { font-size: 27px; line-height: 1.35; color: #3e4d55; margin-top: 26px; max-width: 590px; }
+
+.panel { background: #fbfcfb; border: 2px solid #cfd8d4; border-radius: 16px; padding: 28px 30px; align-self: start; }
+.ask { font-size: 31px; font-weight: 800; letter-spacing: -0.02em; }
+.row { display: flex; gap: 10px; margin-top: 14px; }
+.input { flex: 1; height: 58px; border: 2px solid #b9c5c0; border-radius: 10px; background: #fff;
+  font-size: 22px; color: #5a6970; display: flex; align-items: center; padding: 0 16px; }
+.btn { height: 58px; padding: 0 22px; border-radius: 10px; background: #17232a; color: #eef2f0;
+  font-size: 22px; font-weight: 700; display: flex; align-items: center; }
+
+ul { list-style: none; padding: 0; margin-top: 24px; border-top: 2px solid #e3e9e6; }
+li { display: flex; align-items: baseline; gap: 14px; padding: 13px 0 0; font-size: 23px; color: #3e4d55; }
+li b { color: #17232a; font-weight: 800; min-width: 124px; }
+
+.foot { background: #17232a; color: #eef2f0; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; }
+.url { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+.marks { display: flex; gap: 12px; }
+.mark { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700;
+  padding: 6px 14px 6px 12px; border-radius: 8px; }
+.mark::before { content: ""; width: 14px; height: 14px; }
+.city { background: #d7ece9; color: #0a6b67; }
+.city::before { background: #0a6b67; border-radius: 50%; }
+.county { background: #f1e3c8; color: #855510; }
+.county::before { background: #855510; border-radius: 2px; }
+</style>
+</head>
+<body>
+<div class="main">
+  <div>
+    <div class="brand">Chattanooga <span>Mapped</span></div>
+    <h1>Our city and county.<br>Our data.</h1>
+    <p class="sub">Pulled from the City of Chattanooga and Hamilton County's own sites and laid out so anyone can use them.</p>
+  </div>
+  <div class="panel">
+    <div class="ask">Who represents you?</div>
+    <div class="row"><div class="input">Your street address</div><div class="btn">Look up</div></div>
+    <ul>
+      <li><b>Meetings</b>What's up for a vote</li>
+      <li><b>Money</b>$394 million city budget</li>
+      <li><b>Records</b>21,800 to search</li>
+      <li><b>Data</b>137 datasets and tools</li>
+    </ul>
+  </div>
+</div>
+<div class="foot">
+  <div class="url">dataportal.chattanoogamapped.com</div>
+  <div class="marks"><span class="mark city">City</span><span class="mark county">County</span></div>
+</div>
+</body>
+</html>

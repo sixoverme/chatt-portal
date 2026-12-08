@@ -27,6 +27,12 @@ City of Chattanooga and Hamilton County meetings, money, documents and data in o
 - Building permits, zoning cases, short-term rentals: City of Chattanooga ArcGIS layers
 - City datasets: `data.chattanooga.gov` DCAT feed
 
+## Link preview
+
+`site/og-image.png` (1200x630) is rendered from `scripts/og/card.html`. Edit the card, then:
+
+    PLAYWRIGHT=/path/to/node_modules/playwright node scripts/og/render.cjs
+
 ## Check
 
     cd site && python3 -m http.server 8791
