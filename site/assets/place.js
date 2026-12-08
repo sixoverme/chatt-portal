@@ -96,8 +96,10 @@ function permitRow(g) {
 
 function zoningRow(a) {
   const link = a.DocumentLink && /^https?:/.test(a.DocumentLink) ? `<a href="${esc(a.DocumentLink)}">Case file</a>` : "";
-  return `<li><div class="t">Case ${esc(a.CASE_NUM)}, rezoned to ${esc(a.ZONE || "?")}</div>
-    <div class="meta">${a.COND ? `<span class="tag">With conditions</span>` : ""}${link}</div></li>`;
+  const zone = a.ZONE ? `, rezoned to ${esc(a.ZONE)}` : "";
+  const meta = (a.COND ? `<span class="tag">With conditions</span>` : "") + link;
+  return `<li><div class="t">Case ${esc(a.CASE_NUM)}${zone}</div>
+    ${meta ? `<div class="meta">${meta}</div>` : ""}</li>`;
 }
 
 function drawMap(pt, permits, zoning, rentals) {
