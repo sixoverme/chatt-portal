@@ -9,13 +9,13 @@ City of Chattanooga and Hamilton County meetings, money, documents and data in o
 | `index.html` | Address lookup, next meetings, one number each for money and data | the files below |
 | `meetings.html` | Council and commission agendas in plain language, biggest dollars first | `data/meetings.json` (daily) |
 | `place.html` | Your council member and commissioner, items in your district, permits and zoning within a quarter mile | live ArcGIS queries in the browser, plus `data/reps.json` |
-| `money.html` | City General Fund by department, links to county spending and debt | `data/money.json` (daily) |
+| `money.html` | City and county General Funds by department, links to county spending and debt | `data/money.json` (daily), `data/county_money.json` (county adopted budget PDF, rebuilt when a new one is posted) |
 | `documents.html` | One search over ~21,800 city and county records | `data/documents.json`, `data/county_records.json` |
 | `data.html` | Every lookup, request form, download and dataset | `data/catalog.json` (daily) plus the city's open-data feed, live |
 
 ## Refresh
 
-- `scripts/refresh.sh` rebuilds meetings, reps, money and catalog. A builder that fails keeps the previous file and the script exits 1.
+- `scripts/refresh.sh` rebuilds meetings, reps, city and county money, and catalog. A builder that fails keeps the previous file and the script exits 1.
 - `.github/workflows/refresh.yml` runs it every morning at 11:47 UTC and publishes to GitHub Pages when anything changed.
 - `scripts/build_documents.py` reads the civic-catalog crawl (`~/civic-catalog`). `scripts/build_county_records.py` reads journo-engine's `county.db`. Both run by hand for now.
 

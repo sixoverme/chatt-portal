@@ -24,17 +24,28 @@
 <main id="main">
   <div class="page-head">
     <h1>Money</h1>
-    <p>Where the city's budget goes, and what the county spends and owes.</p>
+    <p>Where the city's and the county's budgets go, department by department.</p>
   </div>
 
   <section id="city" aria-labelledby="city-h">
     <div class="hero">
       <span class="mark city">City</span>
       <h2 id="city-h" class="sr-only">City General Fund</h2>
-      <div class="big" id="total">…</div>
-      <div class="sub" id="total-sub">City General Fund budget</div>
+      <div class="big" id="city-total">…</div>
+      <div class="sub" id="city-sub">City General Fund budget</div>
     </div>
-    <ul class="bars" id="bars" aria-label="Budget by department"></ul>
+    <ul class="bars" id="city-bars" aria-label="City budget by department"></ul>
+  </section>
+
+  <section id="county" class="county-sec" aria-labelledby="county-h">
+    <div class="hero">
+      <span class="mark county">County</span>
+      <h2 id="county-h" class="sr-only">County General Fund</h2>
+      <div class="big" id="county-total">…</div>
+      <div class="sub" id="county-sub">County General Fund budget</div>
+    </div>
+    <ul class="bars county" id="county-bars" aria-label="County budget by area"></ul>
+    <p class="note" id="county-note" hidden></p>
   </section>
 
   <section class="section" aria-labelledby="more-h">

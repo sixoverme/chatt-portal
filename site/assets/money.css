@@ -33,7 +33,9 @@
   background: var(--bar);
   border-radius: 0 4px 4px 0;
   min-width: 2px;
+  display: block;
 }
+.bars.county .fill { background: var(--bar-county); }
 .bar-row .val { text-align: right; font-weight: 700; }
 .bar-row .val small { display: block; font-weight: 400; color: var(--ink-3); font-size: 0.78rem; }
 
@@ -42,6 +44,20 @@
 .programs td { padding: 0.3rem 0; border-top: 1px solid var(--rule); color: var(--ink-2); }
 .programs td:last-child { text-align: right; white-space: nowrap; padding-left: 1rem; }
 .programs .trend { font-size: 0.86rem; color: var(--ink-2); margin: 0.2rem 0 0.5rem; }
+.programs .tag { margin-left: 0.3rem; font-size: 0.72rem; }
+.more-rows {
+  all: unset;
+  cursor: pointer;
+  margin-top: 0.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--link);
+  text-decoration: underline;
+}
+.more-rows:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.county-sec { margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+#county-note { margin-top: 1rem; }
 
 .deeper .t { font-weight: 700; }
 .deeper a.t { color: var(--ink); text-decoration: none; }
