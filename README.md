@@ -8,7 +8,7 @@ City of Chattanooga and Hamilton County meetings, money, documents and data in o
 |---|---|---|
 | `index.html` | Address lookup, next meetings, one number each for money and data | the files below |
 | `meetings.html` | Council and commission agendas in plain language, biggest dollars first | `data/meetings.json` (daily) |
-| `place.html` | Your council member and commissioner, items in your district, permits and zoning within a quarter mile | live ArcGIS queries in the browser, plus `data/reps.json` |
+| `place.html` | Your council member, commissioner, school board member, state and federal lawmakers, zoned schools, items in your district, permits and zoning within a quarter mile | live ArcGIS and Census TIGERweb queries in the browser, plus `data/reps.json` |
 | `money.html` | City and county General Funds by department, links to county spending and debt | `data/money.json` (daily), `data/county_money.json` (county adopted budget PDF, rebuilt when a new one is posted) |
 | `documents.html` | One search over ~21,800 city and county records | `data/documents.json`, `data/county_records.json` |
 | `data.html` | Every lookup, request form, download and dataset | `data/catalog.json` (daily) plus the city's open-data feed, live |
@@ -23,7 +23,9 @@ City of Chattanooga and Hamilton County meetings, money, documents and data in o
 
 - Address lookup: ArcGIS World geocoder
 - City council districts and members: `pwgis.chattanooga.gov` CouncilDistricts layer
-- County commission districts: the 2022 districts as published on ArcGIS Online in June 2022. The county moved the District 1/2 line in November 2022, so the page links the county's map for addresses in those two districts.
+- County commission and school board districts: the county's own School Board Districts layer, which carries both and has the November 2022 District 1/2 line.
+- School zones: Hamilton County Schools republishes its zone layers each school year. `build_reps.py` picks the newest elementary, middle and high services in the county's ArcGIS Online org and writes their URLs to `reps.json`.
+- State and federal districts: Census TIGERweb, newest layers by name. Names come from hcde.org (school board), capitol.tn.gov (General Assembly) and the congress-legislators project (Congress). A source that fails keeps yesterday's values.
 - Building permits, zoning cases, short-term rentals: City of Chattanooga ArcGIS layers
 - City datasets: `data.chattanooga.gov` DCAT feed
 

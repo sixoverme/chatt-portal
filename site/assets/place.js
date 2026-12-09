@@ -1,16 +1,18 @@
-// My neighborhood: geocode an address, find both districts, and show what's within a quarter mile.
+// My neighborhood: geocode an address, find everyone who represents it and its zoned schools,
+// and show what's within a quarter mile.
 
 const GEOCODE = "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates";
 const LAYERS = {
   council: "https://pwgis.chattanooga.gov/server/rest/services/Administrative_Areas/CouncilDistricts/FeatureServer/0",
-  commission: "https://services.arcgis.com/UnTXoPXBYERF0OH6/arcgis/rest/services/Hamilton_County_Commission_Districts_2022/FeatureServer/0",
   permits: "https://services2.arcgis.com/OIAIimblRxPs0xxc/arcgis/rest/services/Permits_Permitted_to_Contractor/FeatureServer/0",
   zoning: "https://pwgis.chattanooga.gov/server/rest/services/CHCRPA/Zoning_Cases/FeatureServer/0",
   rentals: "https://services2.arcgis.com/OIAIimblRxPs0xxc/arcgis/rest/services/Active_STVR_Permits_view/FeatureServer/0",
 };
 const COUNTY_BOX = "-85.53,34.98,-84.94,35.46";
 const QUARTER_MILE = 402;
-const DISTRICT_MAP = "https://www.hamiltontn.gov/PDF/Commission/Redistricting/District1and2_Amendment-Map_for_Resolution-Passed_110922.pdf";
+
+// reps.json carries the names and the county, school and legislative layer URLs, which change by year.
+const repsReady = loadJSON("data/reps.json").catch(() => ({ city: [], county: [] }));
 
 const out = document.getElementById("out");
 let map;
@@ -48,22 +50,77 @@ function since(days) {
   return d.toISOString().slice(0, 10);
 }
 
-function repCard(kind, district, rep, extra) {
-  if (kind === "city" && !district) {
-    return `<div class="panel rep city">${mark("city")}<div class="who">Not in Chattanooga</div>
-      <p class="none">This address is outside city limits, so no city council seat covers it.</p></div>`;
-  }
-  const phone = rep?.phone || "";
-  const role = kind === "city" ? `City Council, District ${district}` : `County Commission, District ${district}`;
-  const acts = [
-    phone ? `<a class="btn" href="tel:+1${phone.replace(/\D/g, "")}">Call ${esc(phone)}</a>` : "",
-    kind === "county" && rep?.email_form ? `<a class="btn soft" href="${esc(rep.email_form)}">Send a message</a>` : "",
-    kind === "county" && rep?.spending ? `<a class="btn soft" href="${esc(rep.spending)}">Their spending</a>` : "",
-  ].join("");
+const digits = (phone) => phone.replace(/\D/g, "");
+const callBtn = (phone) => phone ? `<a class="btn" href="tel:+1${digits(phone)}">Call ${esc(phone)}</a>` : "";
+const softBtn = (href, text) => href ? `<a class="btn soft" href="${esc(href)}">${text}</a>` : "";
+
+function card(kind, who, role, acts = "") {
   return `<div class="panel rep ${kind}">${mark(kind)}
-    <div class="who">${esc(rep?.name || "Unknown")}</div>
-    <div class="role">${role}${kind === "county" && rep?.shared_phone ? ", through the commission office" : ""}</div>
-    <div class="acts">${acts}</div>${extra || ""}</div>`;
+    <div class="who">${esc(who)}</div>
+    <div class="role">${role}</div>
+    ${acts ? `<div class="acts">${acts}</div>` : ""}</div>`;
+}
+
+function cityCard(d, rep) {
+  if (!d) return card("city", "Not in Chattanooga", "This address is outside city limits, so no city council seat covers it.");
+  return card("city", rep?.name || "Unknown", `City Council, District ${d}`, callBtn(rep?.phone || ""));
+}
+
+function countyCard(d, rep) {
+  if (!d) return card("county", "District not found", "County Commission");
+  return card("county", rep?.name || "Unknown",
+    `County Commission, District ${d}${rep?.shared_phone ? ", through the commission office" : ""}`,
+    callBtn(rep?.phone || "") + softBtn(rep?.email_form, "Send a message") + softBtn(rep?.spending, "Their spending"));
+}
+
+function boardCard(d, rep, group) {
+  if (!d) return card("county", "District not found", "School Board");
+  const mail = rep?.email
+    ? `<a class="btn" href="mailto:${esc(rep.email)}">Send an email</a>`
+    : `<a class="btn" href="mailto:${esc(group)}">Email the whole board</a>`;
+  return card("county", rep?.name || "Unknown", `School Board, District ${d}`, mail + softBtn(rep?.page, "Board page"));
+}
+
+function lawRow(r, role) {
+  const contact = [
+    r.phone ? `<a href="tel:+1${digits(r.phone)}">${esc(r.phone)}</a>` : "",
+    r.email ? `<a href="mailto:${esc(r.email)}">Email</a>` : r.page ? `<a href="${esc(r.page)}">Contact</a>` : "",
+  ].join("");
+  return `<li><div class="t">${esc(r.name)}</div><div class="meta"><span>${role}</span>${contact}</div></li>`;
+}
+
+function lawmakers(reps, house, senate, cong) {
+  const find = (list, d) => d && (list || []).find((r) => String(r.district) === String(d));
+  const rows = [
+    [find(reps.state_house, house), `Tennessee House, District ${house}`],
+    [find(reps.state_senate, senate), `Tennessee Senate, District ${senate}`],
+    [find(reps.us_house, cong), `US House, Tennessee District ${cong}`],
+    ...(reps.us_senate || []).map((r) => [r, "US Senate, Tennessee"]),
+  ].filter(([r]) => r);
+  const missed = !house || !senate || !cong;
+  return `<section class="section"><h2>In Nashville and Washington</h2>
+    ${rows.length ? `<ul class="row-list laws">${rows.map(([r, role]) => lawRow(r, role)).join("")}</ul>` : ""}
+    ${missed ? `<p class="quiet">The state and federal district lookup didn't answer, so some seats are missing. Try again in a minute.</p>` : ""}
+  </section>`;
+}
+
+function schoolRow(level, a) {
+  if (!a?.School) return "";
+  const name = a.URL && /^https?:/.test(a.URL) ? `<a href="${esc(a.URL)}">${esc(a.School)}</a>` : esc(a.School);
+  const grades = a.Grades ? `, grades ${esc(String(a.Grades).replace(/\s*-\s*/, "–"))}` : "";
+  return `<li><div class="t">${name}</div><div class="meta"><span>${level}${grades}</span><span>${esc(a.Address || "")}</span></div></li>`;
+}
+
+function schools(year, el, mid, high) {
+
+  // Signal Mountain and Lookout Valley run one school for grades 6 to 12.
+  const shared = mid?.Address && mid.Address === high?.Address;
+  const rows = [schoolRow("Elementary", el), shared ? schoolRow("Middle and high", high) : schoolRow("Middle", mid) + schoolRow("High", high)].join("");
+  return `<section class="section"><h2>Your zoned schools</h2>
+    ${rows ? `<ul class="row-list">${rows}</ul>
+      <p class="note">Hamilton County Schools zones for the ${esc(year || "current")} school year. The district also runs magnet and choice schools you can apply to.</p>`
+      : `<p class="quiet">The school zone lookup didn't answer. Try again in a minute.</p>`}
+  </section>`;
 }
 
 function cap(s) {
@@ -144,11 +201,19 @@ async function lookup(text) {
     return;
   }
 
-  const [reps, meetings, council, commission, permits, zoning, rentals] = await Promise.all([
-    loadJSON("data/reps.json"),
+  const reps = await repsReady;
+  const layers = reps.layers || {};
+  const at = (url, outFields) => url
+    ? near(url, pt, { outFields, returnGeometry: false }).then((j) => j.features?.[0]?.attributes || null).catch(() => null)
+    : Promise.resolve(null);
+  const SCHOOL = "School,Address,Grades,URL";
+
+  const [meetings, council, board, el, mid, high, house, senate, cong, permits, zoning, rentals] = await Promise.all([
     loadJSON("data/meetings.json").catch(() => ({ meetings: [] })),
     near(LAYERS.council, pt, { outFields: "COUNCIL,REP_COUNCIL", returnGeometry: false }).catch(() => null),
-    near(LAYERS.commission, pt, { outFields: "COMMISSION", returnGeometry: false }).catch(() => null),
+    at(layers.board, "COMMISSION,SCHOOLBOARD"),
+    at(layers.elementary, SCHOOL), at(layers.middle, SCHOOL), at(layers.high, SCHOOL),
+    at(layers.state_house, "BASENAME"), at(layers.state_senate, "BASENAME"), at(layers.us_house, "BASENAME"),
     near(LAYERS.permits, pt, { distance: QUARTER_MILE, units: "esriSRUnit_Meter", returnGeometry: true,
       where: `applieddate >= DATE '${since(180)}'`, orderByFields: "applieddate DESC", resultRecordCount: 200,
       outFields: "permitnum,description,applieddate,originaladdress1,permitclassmapped,statuscurrentmapped" }).catch(() => null),
@@ -159,11 +224,8 @@ async function lookup(text) {
   ]);
 
   const cd = council?.features?.[0]?.attributes?.COUNCIL;
-  const kd = commission?.features?.[0]?.attributes?.COMMISSION;
-  const cityRep = cd ? reps.city.find((r) => String(r.district) === String(cd)) : null;
-  const countyRep = kd ? reps.county.find((r) => String(r.district) === String(kd)) : null;
-  const lineNote = kd === "1" || kd === "2"
-    ? `<p class="small quiet" style="margin-top:.7rem">Close to the line between Districts 1 and 2? <a href="${DISTRICT_MAP}">Check the county's map.</a></p>` : "";
+  const kd = board?.COMMISSION, sd = board?.SCHOOLBOARD;
+  const byDistrict = (list, d) => d ? (list || []).find((r) => String(r.district) === String(d)) : null;
 
   const upcoming = cd ? meetings.meetings
     .filter((m) => m.gov === "city" && daysFromToday(m.date) >= 0)
@@ -179,14 +241,17 @@ async function lookup(text) {
   out.innerHTML = `
     <p class="matched reveal">${esc(pt.label)}</p>
     <div class="reps">
-      ${repCard("city", cd, cityRep)}
-      ${kd ? repCard("county", kd, countyRep, lineNote) : `<div class="panel rep county">${mark("county")}<div class="who">District not found</div></div>`}
+      ${cityCard(cd, byDistrict(reps.city, cd))}
+      ${countyCard(kd, byDistrict(reps.county, kd))}
+      ${boardCard(sd, byDistrict(reps.school_board, sd), reps.board_group)}
     </div>
+    ${lawmakers(reps, house?.BASENAME, senate?.BASENAME, cong?.BASENAME)}
     ${cd ? `<section class="section"><h2>Coming up in District ${cd}</h2>
       ${upcoming.length ? `<ul class="row-list">${upcoming.map((i) => `<li><div class="t">${esc(i.plain)}</div>
         <div class="meta"><span>${dayLabel(i.date, { weekday: "short", month: "short", day: "numeric" })}</span>${i.tag ? `<span class="tag">${esc(i.tag)}</span>` : ""}${money(i.money) ? `<b>${money(i.money)}</b>` : ""}</div></li>`).join("")}</ul>`
         : `<p class="quiet">Nothing on the next council agendas names District ${cd}. <a href="meetings.html?gov=city">See all council items.</a></p>`}
     </section>` : ""}
+    ${schools(layers.zone_year, el, mid, high)}
     <section class="section near"><h2>Within a quarter mile</h2>
       ${cd ? "" : `<p class="note">Building permits, zoning cases and short-term rentals come from the City of Chattanooga, so they stop at city limits.</p>`}
       <div class="stats"${cd ? "" : " hidden"}>

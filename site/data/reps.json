@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T22:38",
+ "built": "2026-12-09T06:51",
  "county": [
   {
    "district": 1,
@@ -158,5 +158,212 @@
   }
  ],
  "city_voicemail": "423-643-7170",
- "county_office": "423-209-7200"
+ "county_office": "423-209-7200",
+ "board_group": "hcdeboardmembers@hcde.org",
+ "school_board": [
+  {
+   "district": 1,
+   "name": "Steve Slater",
+   "email": "slater_steve@hcde.org",
+   "page": "https://hcde.org/hamilton-county-board-of-education/"
+  },
+  {
+   "district": 2,
+   "name": "Ben Daugherty",
+   "email": "daugherty_ben@hcde.org",
+   "page": "https://hcde.org/hamilton-county-board-of-education/"
+  },
+  {
+   "district": 3,
+   "name": "Ashley R. Dillon",
+   "email": "dillon_ashley@hcde.org",
+   "page": "https://hcde.org/hamilton-county-board-of-education/"
+  },
+  {
+   "district": 4,
+   "name": "Jackie Thomas",
+   "email": "thomas_jackie@hcde.org",
+   "page": "https://hcde.org/hamilton-county-board-of-education/"
+  },
+  {
+   "district": 5,
+   "name": "Thessela White",
+   "email": "white_thessela@hcde.org",
+   "page": "https://hcde.org/hamilton-county-board-of-education/"
+  },
+  {
+   "district": 6,
+   "name": "Ben Connor",
+   "email": "connor_ben@hcde.org",
+   "page": "https://hcde.org/hamilton-county-board-of-education/"
+  },
+  {
+   "district": 7,
+   "name": "Jodi Schaffer",
+   "email": "schaffer_jodi@hcde.org",
+   "page": "https://hcde.org/hamilton-county-board-of-education/"
+  },
+  {
+   "district": 8,
+   "name": "Katie Perkins",
+   "email": "perkins_katie@hcde.org",
+   "page": "https://hcde.org/hamilton-county-board-of-education/"
+  },
+  {
+   "district": 9,
+   "name": "Gary Kuehn",
+   "email": "kuehn_g@hcde.org",
+   "page": "https://hcde.org/hamilton-county-board-of-education/"
+  },
+  {
+   "district": 10,
+   "name": "Felice Hadden",
+   "email": "hadden_f@hcde.org",
+   "page": "https://hcde.org/hamilton-county-board-of-education/"
+  },
+  {
+   "district": 11,
+   "name": "Sherrie Ford",
+   "email": "",
+   "page": "https://hcde.org/hamilton-county-board-of-education/"
+  }
+ ],
+ "layers": {
+  "board": "https://services3.arcgis.com/TjrClvJQbQV0xc6q/arcgis/rest/services/School_Board_Districts/FeatureServer/9",
+  "middle": "https://services3.arcgis.com/TjrClvJQbQV0xc6q/arcgis/rest/services/MiddleZones_2026_2027/FeatureServer/16",
+  "high": "https://services3.arcgis.com/TjrClvJQbQV0xc6q/arcgis/rest/services/HighZones_2026_2027/FeatureServer/15",
+  "elementary": "https://services3.arcgis.com/TjrClvJQbQV0xc6q/arcgis/rest/services/Elementary_Zones_2026_2037/FeatureServer/14",
+  "zone_year": "2026\u201327",
+  "us_house": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0",
+  "state_senate": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/1",
+  "state_house": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/2"
+ },
+ "state_house": [
+  {
+   "district": 22,
+   "name": "Dan Howell",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=h22",
+   "email": "rep.dan.howell@capitol.tn.gov",
+   "phone": "615-741-7799"
+  },
+  {
+   "district": 24,
+   "name": "Kevin Raper",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=h24",
+   "email": "rep.kevin.raper@capitol.tn.gov",
+   "phone": "615-741-1350"
+  },
+  {
+   "district": 26,
+   "name": "Greg Martin",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=h26",
+   "email": "rep.greg.martin@capitol.tn.gov",
+   "phone": "615-741-2548"
+  },
+  {
+   "district": 27,
+   "name": "Michele Reneau",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=h27",
+   "email": "rep.michele.reneau@capitol.tn.gov",
+   "phone": "615-741-2746"
+  },
+  {
+   "district": 28,
+   "name": "Yusuf Hakeem",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=h28",
+   "email": "rep.yusuf.hakeem@capitol.tn.gov",
+   "phone": "615-741-2702"
+  },
+  {
+   "district": 29,
+   "name": "Greg Vital",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=h29",
+   "email": "rep.greg.vital@capitol.tn.gov",
+   "phone": "615-741-3025"
+  },
+  {
+   "district": 30,
+   "name": "Esther Helton-Haynes",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=h30",
+   "email": "rep.esther.helton@capitol.tn.gov",
+   "phone": "615-741-1934"
+  },
+  {
+   "district": 31,
+   "name": "Andy Swafford",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=h31",
+   "email": "rep.andy.swafford@capitol.tn.gov",
+   "phone": "615-741-1450"
+  },
+  {
+   "district": 39,
+   "name": "Iris Rudder",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=h39",
+   "email": "rep.iris.rudder@capitol.tn.gov",
+   "phone": "615-741-8695"
+  },
+  {
+   "district": 47,
+   "name": "Rush Bricken",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=h47",
+   "email": "rep.rush.bricken@capitol.tn.gov",
+   "phone": "615-741-7448"
+  }
+ ],
+ "state_senate": [
+  {
+   "district": 1,
+   "name": "Adam Lowe",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=s1",
+   "email": "sen.adam.lowe@capitol.tn.gov",
+   "phone": "615-741-1946"
+  },
+  {
+   "district": 10,
+   "name": "Todd Gardenhire",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=s10",
+   "email": "sen.todd.gardenhire@capitol.tn.gov",
+   "phone": "615-741-6682"
+  },
+  {
+   "district": 11,
+   "name": "Bo Watson",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=s11",
+   "email": "sen.bo.watson@capitol.tn.gov",
+   "phone": "615-741-3227"
+  },
+  {
+   "district": 16,
+   "name": "Janice Bowling",
+   "page": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/member?district=s16",
+   "email": "sen.janice.bowling@capitol.tn.gov",
+   "phone": "615-741-6694"
+  }
+ ],
+ "us_house": [
+  {
+   "district": 3,
+   "name": "Chuck Fleischmann",
+   "phone": "202-225-3271",
+   "page": "https://fleischmann.house.gov"
+  },
+  {
+   "district": 4,
+   "name": "Scott DesJarlais",
+   "phone": "202-225-6831",
+   "page": "https://desjarlais.house.gov"
+  }
+ ],
+ "us_senate": [
+  {
+   "name": "Marsha Blackburn",
+   "phone": "202-224-3344",
+   "page": "https://www.blackburn.senate.gov/email-me"
+  },
+  {
+   "name": "Bill Hagerty",
+   "phone": "202-224-4944",
+   "page": "https://www.hagerty.senate.gov/email-me/"
+  }
+ ]
 }
